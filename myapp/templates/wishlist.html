@@ -1,0 +1,38 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+</head>
+<body>
+	<!-- Product section -->
+	<section class="product-section spad">
+		<div class="container">
+			
+			<div class="row" id="product-filter">
+				{% if wishlists %}
+                {% for i in wishlists %}
+				<div class="mix col-lg-3 col-md-6 best">
+					<div class="product-item">
+						
+							<a href="{% url 'product-details' pk=i.product.pk %}"><img src="{{i.product.product_picture.url}}" alt="" style="width: 250px;height: 300px;"></a>
+						
+						<div class="product-info">
+							<h6>{{i.product.product_name}}</h6>
+							<p>{{i.product.product_price}}</p>
+						</div>
+					</div>
+				</div>
+                {% endfor %}
+				{% else %}
+					<h1>No Products In Wishlist</h1>
+				{% endif %}
+			</div>
+		</div>
+	</section>
+	<!-- Product section end -->
+
+    </body>
+</html>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+	
+</head>
+<body>
+	<section class="product-section spad">
+		<div class="container">
+			<div class="row" id="product-filter">
+                
+				<div class="mix col-lg-5 col-md-6 best">
+					<div class="product-item">
+						<figure>
+							<a href=""><img src="{{product.product_picture.url}}" alt="" style="width: 250px;height: 400px;"></a>
+						</figure>
+						<div class="product-info">
+                            <h6>Category : {{product.product_category}}</h6>
+							<h6>{{product.product_name}}</h6>
+							<h6>Price : {{product.product_price}}</h6>
+                            <h6>Details : {{product.product_desc}}</h6>
+                            {% if request.session.email %}
+                                {% if cart_flag == False %}
+									<a href="{% url 'add-to-cart' pk=product.pk %}"><input type="button" value="Add To Cart" class="btn btn-primary"></a>
+								{% else %}
+									<a href="{% url 'remove-from-cart' pk=product.pk %}"><input type="button" value="Remove From Cart" class="btn btn-danger"></a>
+								{% endif %}
+								{% if wishlist_flag == False %}
+									<a href="{% url 'add-to-wishlist' pk=product.pk %}"><input type="button" value="Add To Wishlist" class="btn btn-primary"></a>
+								{% else %}
+									<a href="{% url 'remove-from-wishlist' pk=product.pk %}"><input type="button" value="Remove From Wishlist" class="btn btn-danger"></a>
+								{% endif %}
+                            {% else %}
+                                <a href="{% url 'login' %}"><input type="button" value="Login" class="btn btn-primary"></a>
+                            {% endif %}
+						</div>
+                        
+					</div>
+				</div>
+                
+			</div>
+		</div>
+	</section>
+	<!-- Product section end -->
+
+    </body>
+</html>
+{% endblock %}

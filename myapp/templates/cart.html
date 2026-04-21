@@ -1,0 +1,229 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+	<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+	
+
+
+	<!-- Page Info -->
+	<div class="page-info-section page-info">
+		<div class="container">
+			<div class="site-breadcrumb">
+				<a href="/">Home</a> / 
+				
+				<span>Cart</span>
+			</div>
+			<img src="img/page-info-art.png" alt="" class="page-info-art">
+		</div>
+	</div>
+	<!-- Page Info end -->
+
+
+	<!-- Page -->
+	<div class="page-area cart-page spad">
+		<div class="container">
+			<div class="cart-table">
+				<table>
+					<thead>
+						<tr>
+							<th class="product-th">Product</th>
+							<th>Price</th>
+							<th>Quantity</th>
+							<th class="total-th">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for i in carts %}
+						<tr>
+							<td class="product-col">
+								<img src="{{i.product.product_picture.url }}" alt="" style="width: 50px;height: 50px;border-radius: 50%;">
+								<div class="pc-title">
+									<h4>{{i.product.product_name}}</h4>
+									
+								</div>
+							</td>
+							<td class="price-col">{{i.product.product_price}}</td>
+							<td class="quy-col">
+								<div class="quy-input">
+									<span>Qty</span>
+									<form name="change_qty" method="post" action="{% url 'change-qty' %}">
+										{% csrf_token %}
+										<input type="hidden" name="id" value="{{i.pk}}">
+										<input type="number" name="product_qty" value="{{i.product_qty}}" min="1" max="10" onchange="this.form.submit();">
+									</form>
+								</div>
+							</td>
+							<td class="total-col">{{i.total_price}}</td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+		<div class="card-warp">
+			<div class="container">
+				<div class="row">
+					
+					<div class="offset-lg-2 col-lg-6">
+						<div class="cart-total-details">
+							<h4>Cart total</h4>
+							<p>Final Info</p>
+							<ul class="cart-total-card">
+								<li>Subtotal<span>{{net_price}}</span></li>
+								<li>Shipping<span>Free</span></li>
+								<li class="total">Total<span>{{net_price}}</span></li>
+							</ul>
+						<form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" id="net_price" name="amount" value="{{net_price}}">
+                            <button class="site-btn btn-full"
+                            type="button" id="checkout-button">Proceed Checkout</button>
+                        </form>
+							
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Page end -->
+
+
+	<!-- Footer top section -->	
+	<section class="footer-top-section home-footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3 col-md-8 col-sm-12">
+					<div class="footer-widget about-widget">
+						<img src="img/logo.png" class="footer-logo" alt="">
+						<p>Donec vitae purus nunc. Morbi faucibus erat sit amet congue mattis. Nullam fringilla faucibus urna, id dapibus erat iaculis ut. Integer ac sem.</p>
+						<div class="cards">
+							<img src="img/cards/5.png" alt="">
+							<img src="img/cards/4.png" alt="">
+							<img src="img/cards/3.png" alt="">
+							<img src="img/cards/2.png" alt="">
+							<img src="img/cards/1.png" alt="">
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">usefull Links</h6>
+						<ul>
+							<li><a href="#">Partners</a></li>
+							<li><a href="#">Bloggers</a></li>
+							<li><a href="#">Support</a></li>
+							<li><a href="#">Terms of Use</a></li>
+							<li><a href="#">Press</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Sitemap</h6>
+						<ul>
+							<li><a href="#">Partners</a></li>
+							<li><a href="#">Bloggers</a></li>
+							<li><a href="#">Support</a></li>
+							<li><a href="#">Terms of Use</a></li>
+							<li><a href="#">Press</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Shipping & returns</h6>
+						<ul>
+							<li><a href="#">About Us</a></li>
+							<li><a href="#">Track Orders</a></li>
+							<li><a href="#">Returns</a></li>
+							<li><a href="#">Jobs</a></li>
+							<li><a href="#">Shipping</a></li>
+							<li><a href="#">Blog</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Contact</h6>
+						<div class="text-box">
+							<p>Your Company Ltd </p>
+							<p>1481 Creekside Lane  Avila Beach, CA 93424, </p>
+							<p>+53 345 7953 32453</p>
+							<p>office@youremail.com</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Footer top section end -->	
+
+
+	<!-- Footer section -->
+	<footer class="footer-section">
+		<div class="container">
+			<p class="copyright">
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+</p>
+		</div>
+	</footer>
+	<!-- Footer section end -->
+
+
+	<!--====== Javascripts & Jquery ======-->
+	<script src="js/jquery-3.2.1.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/mixitup.min.js"></script>
+	<script src="js/sly.min.js"></script>
+	<script src="js/jquery.nicescroll.min.js"></script>
+	<script src="js/main.js"></script>
+
+
+<script type="text/javascript">
+
+var stripe = Stripe('pk_test_51MshH6SJuXwPfjjrrgxJ5tubbOgYAhRrqNcd4RDUSq1peWpIMZrjhIiTncSUWO9u6byeDf4KxdZPkFD4hU55mVOg00aRL5RT8x');
+var checkoutButton = document.getElementById('checkout-button');
+
+checkoutButton.addEventListener('click', function() { 
+ fetch('/create-checkout-session/', {
+ method: 'POST',
+    headers:{
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest', //Necessary to work with request.is_ajax()
+
+    },
+    body: JSON.stringify({'post_data':'{{net_price}}'})
+ })
+ .then(function(response) {
+ return response.json();
+ })
+ .then(function(session) {
+ return stripe.redirectToCheckout({ sessionId: session.id });
+ })
+ .then(function(result) {
+ // If `redirectToCheckout` fails due to a browser or network
+ // error, you should display the localized error message to your
+ // customer using `error.message`.
+ if (result.error) {
+ alert(result.error.message);
+ }
+ })
+ .catch(function(error) {
+ console.error('Error:', error);
+ });
+ });
+ </script>
+
+    </body>
+</html>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'seller-header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+	
+</head>
+<body>
+	<section class="product-section spad">
+		<div class="container">
+			<div class="row" id="product-filter">
+                
+				<div class="mix col-lg-5 col-md-6 best">
+					<div class="product-item">
+						<figure>
+							<a href=""><img src="{{product.product_picture.url}}" alt="" style="width: 250px;height: 400px;"></a>
+						</figure>
+						<div class="product-info">
+                            <h6>Category : {{product.product_category}}</h6>
+							<h6>{{product.product_name}}</h6>
+							<h6>Price : {{product.product_price}}</h6>
+                            <h6>Details : {{product.product_desc}}</h6>
+                            <a href="{% url 'seller-edit-product' pk=product.pk %}"><input type="button" value="EDIT" class="btn btn-primary"></a>
+                            <a href="{% url 'seller-delete-product' pk=product.pk %}"><input type="button" value="DELETE" class="btn btn-danger"></a>
+						</div>
+                        
+					</div>
+				</div>
+                
+			</div>
+		</div>
+	</section>
+	<!-- Product section end -->
+
+    </body>
+</html>
+{% endblock %}

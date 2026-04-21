@@ -1,0 +1,78 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+	
+</head>
+<body>
+	
+	<!-- Page Info -->
+	<div class="page-info-section page-info">
+		<div class="container">
+			<div class="site-breadcrumb">
+				<a href="">Home</a> /
+				<span>Login</span>
+			</div>
+			<img src="{% static 'img/page-info-art.png' %}" alt="" class="page-info-art">
+		</div>
+	</div>
+	<!-- Page Info end -->
+
+
+	<!-- Page -->
+	<div class="page-area contact-page">
+		<div class="container spad">
+			<div class="text-center">
+				
+			</div>
+			{% if msg %}
+				<b style="color: blue;">{{msg}}</b>
+			{% endif %}
+			<form class="contact-form" method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+				<div class="row">
+					
+                    <div class="col-md-6">
+						<input type="text" name="email" placeholder="Email *"> 
+					</div>
+					
+                    <div class="col-md-6">
+						<input type="password" name="password" placeholder="Password *"> 
+					</div>
+					
+                   
+					<div class="col-md-12">
+						
+						
+						<div class="text-center">
+							<button class="site-btn">Login</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="container contact-info-warp">
+			<div class="contact-card">
+				<div class="contact-info">
+					<h4>Shipping & Returnes</h4>
+					<p>Phone:    +53 345 7953 32453</p>
+					<p>Email:   yourmail@gmail.com</p>
+				</div>
+				<div class="contact-info">
+					<h4>Informations</h4>
+					<p>Phone:    +53 345 7953 32453</p>
+					<p>Email:   yourmail@gmail.com</p>
+				</div>
+			</div>
+		</div>
+		<div class="map-area">
+			<div class="map" id="map-canvas"></div>
+		</div>
+	</div> 
+	<!-- Page end -->
+
+    </body>
+</html>
+{% endblock %}

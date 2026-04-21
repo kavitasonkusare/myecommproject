@@ -1,0 +1,101 @@
+{% extends 'seller-header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+	
+</head>
+<body>
+	<!-- Page Info -->
+	<div class="page-info-section page-info">
+		<div class="container">
+			<div class="site-breadcrumb">
+				<a href="">Home</a> /
+				<span>Edit Product</span>
+			</div>
+			<img src="{% static 'img/page-info-art.png' %}" alt="" class="page-info-art">
+		</div>
+	</div>
+	<!-- Page Info end -->
+
+
+	<!-- Page -->
+	<div class="page-area contact-page">
+		<div class="container spad">
+			<div class="text-center">
+				
+			</div>
+			{% if msg %}
+				<b style="color: blue;">{{msg}}</b>
+			{% endif %}
+			<form class="contact-form" method="post" action="{% url 'seller-edit-product' pk=product.pk %}" enctype="multipart/form-data">
+                {% csrf_token %}
+				<div class="row">
+					<div class="col-md-12">
+						<select name="product_category">
+                            {% if product.product_category == "Men" %}
+                                <option>---Select Product Category---</option>
+                                <option value="Men" selected>Men</option>
+                                <option value="Women">Women</option>
+                                <option value="Kids">Kids</option>
+                            {% elif product.product_category == "Women" %}
+                                <option>---Select Product Category---</option>
+                                <option value="Men">Men</option>
+                                <option value="Women" selected>Women</option>
+                                <option value="Kids">Kids</option>
+                            {% elif product.product_category == "Kids" %}
+                                <option>---Select Product Category---</option>
+                                <option value="Men">Men</option>
+                                <option value="Women">Women</option>
+                                <option value="Kids" selected>Kids</option>
+                            {% endif %}
+							
+						</select> 
+					</div>
+					<div class="col-md-12">
+						<input type="text" name="product_name" value="{{product.product_name}}"> 
+					</div>
+					<div class="col-md-12">
+						<input type="text"  name="product_price" value="{{product.product_price}}"> 
+					</div>
+                    
+                   <div class="col-md-6">
+                    <img src="{{product.product_picture.url}}" style="width: 100px;height: 100px;border-radius: 50%;">
+                   </div>
+                    <div class="col-md-6">
+						<input type="file"  name="product_picture"> 
+					</div>
+					<div class="col-md-12">
+						
+						<textarea placeholder="Product Details" name="product_desc">{{product.product_desc}}</textarea>
+						<div class="text-center">
+							<button class="site-btn">Update Product</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="container contact-info-warp">
+			<div class="contact-card">
+				<div class="contact-info">
+					<h4>Shipping & Returnes</h4>
+					<p>Phone:    +53 345 7953 32453</p>
+					<p>Email:   yourmail@gmail.com</p>
+				</div>
+				<div class="contact-info">
+					<h4>Informations</h4>
+					<p>Phone:    +53 345 7953 32453</p>
+					<p>Email:   yourmail@gmail.com</p>
+				</div>
+			</div>
+		</div>
+		<div class="map-area">
+			<div class="map" id="map-canvas"></div>
+		</div>
+	</div> 
+	<!-- Page end -->
+
+    </body>
+</html>
+{% endblock %}
